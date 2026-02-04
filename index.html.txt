@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anki ❤️ Be My Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  animation: pop 0.8s ease;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 8px;
+}
+
+.filmy {
+  font-size: 15px;
+  color: #555;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.slider {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.slider img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  animation: slide 9s infinite;
+}
+
+.buttons {
+  position: relative;
+  margin-top: 18px;
+}
+
+button {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  position: absolute;
+  background: #ddd;
+  left: 55%;
+}
+
+@keyframes slide {
+  0%   { content: url('anki1.jpg.jpeg'); }
+  33%  { content: url('anki2.jpg.jpeg'); }
+  66%  { content: url('anki3.jpg.jpeg'); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Anki ❤️</h1>
+  <p>You make my ordinary days magical ✨</p>
+
+  <div class="slider">
+    <img src="anki1.jpg.jpeg" alt="Us together">
+  </div>
+
+  <div class="filmy">
+    ನಾನು ನಿನ್ನನ್ನೇ ಪ್ರೀತಿಸುತ್ತೇನೆ,<br>
+    ನನ್ನ ಉಸಿರು ಇರುವವರೆಗೂ ನಿನ್ನನ್ನೇ ಪ್ರೀತಿಸುತ್ತೇನೆ.<br>
+    <b>ನೀನು ನನ್ನ ಕನಸಿನ ರಾಣಿ 💫</b>
+  </div>
+
+  <h3>Will you be my Valentine? 💘</h3>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onmouseover="runAway()">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+function runAway() {
+  const noBtn = document.querySelector('.no');
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked() {
+  document.getElementById("card").innerHTML = `
+    <h1>Future Mrs. ❤️</h1>
+    <p style="font-size:18px; margin-top:10px;">
+      Anki ✨
+    </p>
+    <p style="color:#555; margin-top:15px;">
+      I didn’t just ask you to be my Valentine…<br>
+      I chose you for my forever 💍
+    </p>
+    <h3 style="margin-top:20px;">Loading forever… 💞</h3>
+  `;
+}
+</script>
+
+</body>
+</html>
